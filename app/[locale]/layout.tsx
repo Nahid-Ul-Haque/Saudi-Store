@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
+import { CartProvider } from "@/components/CartProvider";
+import { CartHeader } from "@/components/CartHeader";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -20,11 +22,13 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html  lang={resolvedLocale} dir={dir}>
-      <body suppressHydrationWarning
-       className="min-h-screen text-start">
+    <html lang={resolvedLocale} dir={dir}>
+      <body suppressHydrationWarning className="min-h-screen text-start">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <CartProvider>
+            <CartHeader locale={resolvedLocale} />
+            {children}
+          </CartProvider>
         </NextIntlClientProvider>
       </body>
     </html>
