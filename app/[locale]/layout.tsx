@@ -20,8 +20,9 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={resolvedLocale} dir={dir}>
-      <body className="min-h-screen text-start">
+    <html  lang={resolvedLocale} dir={dir}>
+      <body suppressHydrationWarning
+       className="min-h-screen text-start">
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
